@@ -2,13 +2,13 @@
 
 ## 1. Обзор
 
-LifeLab — консольная программа для клеточного автомата: пользователь задаёт поле, правило `B/S` и топологию (ограниченное поле или тор), переходит к следующим поколениям, смотрит аналитику, ищет цикл, загружает и сохраняет фигуры `.cells` и откатывается по истории. Вся бизнес-логика находится в `LifeLab.Core`, а `LifeLab.App` — тонкая консольная оболочка (меню, ввод-вывод, задержка анимации). Связь односторонняя: `App` и `Tests` зависят от `Core`, а `Core` ничего не знает о консоли, файлах и тестах. Сценарии проверки описаны в `docs/STORIES.md` (US-01…US-08, TS-01…TS-18).
+LifeLab — консольная программа для клеточного автомата: пользователь задаёт поле, правило `B/S` и топологию (ограниченное поле или тор), переходит к следующим поколениям, смотрит аналитику, ищет цикл, загружает и сохраняет фигуры `.cells` и RLE и откатывается по истории. Вся бизнес-логика находится в `LifeLab.Core`, а `LifeLab.App` — тонкая консольная оболочка (меню, ввод-вывод, задержка анимации). Связь односторонняя: `App` и `Tests` зависят от `Core`, а `Core` ничего не знает о консоли, файлах и тестах. Сценарии проверки описаны в `docs/STORIES.md` (US-01…US-08, TS-01…TS-20).
 
 ## 2. Структура решения
 
 | Проект | Тип | Ответственность | Зависит от |
 |---|---|---|---|
-| `src/LifeLab.Core` | classlib (`net10.0`) | Бизнес-логика: правило, поле, эволюция, аналитика, детектор цикла, история, разбор/запись `.cells`, исключения | — |
+| `src/LifeLab.Core` | classlib (`net10.0`) | Бизнес-логика: правило, поле, эволюция, аналитика, детектор цикла, история, разбор/запись `.cells` и RLE, исключения | — |
 | `src/LifeLab.App` | console (`net10.0`) | Меню, ввод-вывод, анимация, чтение/запись файлов; вызывает `Core` | `LifeLab.Core` |
 | `tests/LifeLab.Tests` | xUnit (`net10.0`) | Модульные и сценарные тесты (Test Stories) | `LifeLab.Core` |
 
@@ -33,7 +33,7 @@ flowchart LR
         Sim["Simulation"]
         Stats["GenerationAnalyzer"]
         Cycle["CycleAnalyzer"]
-        Format["IFigureFormat / CellsFigureFormat"]
+        Format["IFigureFormat / CellsFigureFormat / RleFigureFormat"]
         History["История: List снимков Board"]
     end
 
@@ -57,7 +57,7 @@ flowchart LR
     Tests --> Format
 ```
 
-`ConsoleMenu` принимает команды и вызывает `Core`; ошибки `Core` превращает в понятное сообщение и возвращает пользователя в меню. `File.*` только читает/пишет текст, а формат `.cells` разбирает и собирает `CellsFigureFormat` в `Core`.
+`ConsoleMenu` принимает команды и вызывает `Core`; ошибки `Core` превращает в понятное сообщение и возвращает пользователя в меню. Формат выбирается в `App` по расширению файла: `.rle` — `RleFigureFormat`, иначе `CellsFigureFormat`; `File.*` только читает/пишет текст, а разбор и сборка формата выполняются в `Core`.
 
 ## 4. Модель предметной области
 
@@ -161,6 +161,11 @@ classDiagram
         +Save(Board board) string
     }
 
+    class RleFigureFormat {
+        +Load(string text) Board
+        +Save(Board board) string
+    }
+
     class LifeLabException
     class InvalidRuleException
     class InvalidFigureFormatException
@@ -180,9 +185,12 @@ classDiagram
     CycleAnalyzer ..> CycleAnalysisResult : возвращает
     CycleAnalysisResult --> CycleOutcome : исход
     IFigureFormat <|.. CellsFigureFormat : реализует
+    IFigureFormat <|.. RleFigureFormat : реализует
     CellsFigureFormat ..> Board : создаёт и читает
+    RleFigureFormat ..> Board : создаёт и читает
     Rule ..> InvalidRuleException : ошибка разбора
     CellsFigureFormat ..> InvalidFigureFormatException : ошибка формата
+    RleFigureFormat ..> InvalidFigureFormatException : ошибка формата
     LifeLabException <|-- InvalidRuleException
     LifeLabException <|-- InvalidFigureFormatException
     LifeLabException <|-- CannotRollbackException
@@ -256,13 +264,14 @@ stateDiagram-v2
 | Детектор цикла `CycleAnalyzer` | `Dictionary<Board, int>`: состояние → поколение первого появления | Сразу находит первый повтор и вычисляет период; лимит защищает от бесконечного цикла | O(G·(W·H + P)) по времени, O(G·P) по памяти |
 | Аналитика `GenerationAnalyzer` | Один проход по множествам живых клеток текущего и предыдущего снимков | Рождения, гибели, плотность и границы считаются за один проход | O(P) |
 | Формат `.cells` | Разбор строк: `!` — комментарий, строки из `.` и `O`; ширина — максимум длин строк, высота — число строк поля. Топология в файле не хранится: `Load` создаёт поле с ограниченной топологией, `Save` пишет только размер и клетки | Формат простой и текстовый; не нужны регулярные выражения и временные файлы | O(длина текста) |
+| Формат RLE | Заголовок `x = W, y = H, rule = ...` (комментарии `#` пропускаются), тело: `N` + `o`/`b` — серия живых/мёртвых клеток, `$` — переход к следующей строке, `!` — конец; топология при загрузке ограниченная | Компактная запись и совместимость с каталогами фигур; разбор вручную без внешних библиотек | O(длина текста) |
 
 ## 8. Паттерны и принципы
 
 | Паттерн или принцип | Где | Зачем |
 |---|---|---|
 | Разделение слоёв | `LifeLab.Core` и `LifeLab.App` | Бизнес-логика не знает про консоль и файлы, её можно тестировать отдельно |
-| Strategy | `IFigureFormat`, `CellsFigureFormat` | Формат `.cells` подключается как реализация контракта; позже можно добавить RLE без изменения меню |
+| Strategy | `IFigureFormat`, `CellsFigureFormat`, `RleFigureFormat` | Форматы `.cells` и RLE подключаются как реализации контракта; меню выбирает формат по расширению файла |
 | Неизменяемые объекты-значения | `Cell`, `Rule`, `Board`, `GenerationStats`, `BoundingBox` | История и детектор цикла работают со стабильными снимками; сравнение по значению |
 | Фабричные методы с проверкой | `Rule.Parse`, `Board.FromCells` | Нельзя создать правило или поле в некорректном состоянии |
 | Чистые функции | `GenerationAnalyzer`, `CycleAnalyzer` | Результат зависит только от входа, легко тестировать и повторять |
@@ -276,6 +285,7 @@ stateDiagram-v2
 |---|---|---|
 | Некорректное правило: `B9/S23`, `3/23`, `B3-S23`, пустая строка, `B/S`, повтор цифры `B33/S23` | `InvalidRuleException` | «Некорректное правило "…": …» и возврат в меню |
 | В `.cells` посторонний символ или нет ни одной строки поля | `InvalidFigureFormatException` | «Ошибка файла: …» с указанием строки или причины |
+| В RLE неизвестный символ, нет `!`, неверный заголовок, серия 0 или строка за пределами поля | `InvalidFigureFormatException` | «Ошибка RLE: …» и возврат в меню |
 | Файл не найден или нет прав на чтение/запись | `IOException` / `UnauthorizedAccessException` (ловит `App`) | «Не удалось прочитать/сохранить файл: …» |
 | Откат при поколении 0 или на число шагов больше доступного | `CannotRollbackException` | «Нельзя откатиться на N шагов: доступно M» |
 | Некорректный размер поля, координаты клетки вне поля, неположительное число шагов отката в `Core` | `ArgumentOutOfRangeException` | В меню проверяется до вызова `Core`; показывается подсказка |
@@ -294,7 +304,7 @@ stateDiagram-v2
 | Время и задержка анимации | Задержка только в `App`; в `Core` времени нет | Тесты не ждут и всегда детерминированы |
 | Случайность | Не используется | Повторный запуск даёт тот же результат |
 
-**Что и как тестируем:** модульные тесты проверяют `Rule.Parse`, `Board.Next` на обеих топологиях, `GenerationAnalyzer`, `CycleAnalyzer` и `Simulation.Rollback`; сценарные тесты лежат в `tests/LifeLab.Tests/Scenarios/` в классах `RuleScenarios`, `EvolutionScenarios`, `FileScenarios`, `AnalyticsScenarios`, `CycleScenarios`, `HistoryScenarios`. У каждого метода-сценария есть атрибуты `[Trait("Story", "US-xx")]` и `[Trait("TestStory", "TS-xx")]`, как в матрице `docs/STORIES.md`; на каждую Test Story приходится один автотест. Покрытие строк `Core` измеряется в CI (`coverlet.collector` + ReportGenerator) и держится не ниже 70 %.
+**Что и как тестируем:** модульные тесты проверяют `Rule.Parse`, `Board.Next` на обеих топологиях, `GenerationAnalyzer`, `CycleAnalyzer`, `Simulation.Rollback` и форматы `.cells`/RLE; сценарные тесты лежат в `tests/LifeLab.Tests/Scenarios/` в классах `RuleScenarios`, `EvolutionScenarios`, `FileScenarios`, `AnalyticsScenarios`, `CycleScenarios`, `HistoryScenarios`, `RleScenarios`. У каждого метода-сценария есть атрибуты `[Trait("Story", "US-xx")]` и `[Trait("TestStory", "TS-xx")]`, как в матрице `docs/STORIES.md`; на каждую Test Story приходится один автотест. Покрытие строк `Core` измеряется в CI (`coverlet.collector` + ReportGenerator) и держится не ниже 70 %.
 
 ## 11. Решения и компромиссы
 
