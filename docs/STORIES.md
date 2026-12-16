@@ -40,7 +40,7 @@
 | **Приоритет** | Must |
 | **Оценка** | M |
 | **Ответственный** | @MDD111222333 |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки:**
 
@@ -217,7 +217,7 @@
 | **Ожидаемый результат** | Поколение 1 — клетки (2,1), (2,2), (2,3); поколение 2 — исходные (1,2), (2,2), (3,2) |
 | **Тестовые данные** | Поле 5×5, `B3/S23`, горизонтальный блинкер |
 | **Автотест** | `EvolutionScenarios.TS04_Blinker_OscillatesWithPeriod2` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-05. Блок неподвижен
 
@@ -230,7 +230,7 @@
 | **Ожидаемый результат** | Поле не изменилось, популяция 4 |
 | **Тестовые данные** | Поле 4×4, `B3/S23`, блок 2×2 |
 | **Автотест** | `EvolutionScenarios.TS05_Block_RemainsUnchanged` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-06. Глайдер через 4 поколения смещается на одну клетку по обеим осям
 
@@ -243,7 +243,7 @@
 | **Ожидаемый результат** | Живые клетки: (4,3), (5,4), (3,5), (4,5), (5,5) — форма глайдера сохранена, сдвиг на одну клетку по обеим осям |
 | **Тестовые данные** | Поле 10×10, `B3/S23`, глайдер |
 | **Автотест** | `EvolutionScenarios.TS06_Glider_ShiftsByOneCellAfterFourGenerations` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-07. Кромка поля: ограниченное поле против тора
 
@@ -256,7 +256,7 @@
 | **Ожидаемый результат** | Ограниченное поле: 2 клетки — (5,0), (5,1). Тор: 3 клетки — (5,0), (5,1), (5,7) |
 | **Тестовые данные** | Поле 8×8, `B3/S23`, блинкер у верхней кромки |
 | **Автотест** | `EvolutionScenarios.TS07_EdgeBlinker_DiffersBetweenLimitedAndTorus` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-08. Загрузка и сохранение `.cells` (round-trip)
 
@@ -408,7 +408,7 @@
 | История | Приоритет | Test Stories | Автотесты | Статус |
 |---|---|---|---|---|
 | US-01 | Must | TS-01, TS-02, TS-03 | `RuleScenarios.TS01_ClassicRule_ParsesBirthAndSurvive`, `RuleScenarios.TS02_InvalidRuleStrings_ThrowInvalidRuleException`, `RuleScenarios.TS03_EmptySurviveAllowed_DuplicatesAndEmptyRuleRejected` | ✅ |
-| US-02 | Must | TS-04, TS-05, TS-06, TS-07 | `EvolutionScenarios.TS04_Blinker_OscillatesWithPeriod2`, `EvolutionScenarios.TS05_Block_RemainsUnchanged`, `EvolutionScenarios.TS06_Glider_ShiftsByOneCellAfterFourGenerations`, `EvolutionScenarios.TS07_EdgeBlinker_DiffersBetweenLimitedAndTorus` | ⬜ |
+| US-02 | Must | TS-04, TS-05, TS-06, TS-07 | `EvolutionScenarios.TS04_Blinker_OscillatesWithPeriod2`, `EvolutionScenarios.TS05_Block_RemainsUnchanged`, `EvolutionScenarios.TS06_Glider_ShiftsByOneCellAfterFourGenerations`, `EvolutionScenarios.TS07_EdgeBlinker_DiffersBetweenLimitedAndTorus` | ✅ |
 | US-03 | Must | TS-08, TS-09, TS-10 | `FileScenarios.TS08_CellsFile_LoadAndSaveRoundTrip`, `FileScenarios.TS09_CellsFileWithUnknownChar_ThrowsInvalidFigureFormatException`, `FileScenarios.TS10_CellsFileWithoutFieldLines_ThrowsInvalidFigureFormatException` | ⬜ |
 | US-04 | Must | TS-11, TS-12 | `AnalyticsScenarios.TS11_BlinkerAfterOneStep_ReturnsExpectedStats`, `AnalyticsScenarios.TS12_Generation0AndEmptyBoard_ReturnZeroStatsAndNoBoundingBox` | ⬜ |
 | US-05 | Must | TS-13, TS-14, TS-15 | `CycleScenarios.TS13_Blinker_DetectedAsCycleWithPeriod2`, `CycleScenarios.TS14_BlockIsStable_SingleCellBecomesExtinct`, `CycleScenarios.TS15_GliderWithin10Generations_ReturnsUndetermined` | ⬜ |

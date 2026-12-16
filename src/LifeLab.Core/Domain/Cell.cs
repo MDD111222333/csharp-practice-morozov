@@ -1,5 +1,3 @@
 namespace LifeLab.Core;
 
-public class Cell
-{
-}
+public sealed record Cell(int X, int Y);
