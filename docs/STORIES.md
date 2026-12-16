@@ -115,7 +115,7 @@
 | **Приоритет** | Must |
 | **Оценка** | S |
 | **Ответственный** | @MDD111222333 |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки:**
 
@@ -373,7 +373,7 @@
 | **Ожидаемый результат** | Текущее поколение 3; поле совпадает с эталоном; в истории остались поколения 0…3 |
 | **Тестовые данные** | Поле 10×10, `B3/S23`, глайдер |
 | **Автотест** | `HistoryScenarios.TS16_RollbackByTwoFromGeneration5_RestoresGeneration3` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-17. Откат на поколении 0 запрещён
 
@@ -386,7 +386,7 @@
 | **Ожидаемый результат** | Выброшено `CannotRollbackException`; поколение осталось 0; поле не изменилось |
 | **Тестовые данные** | Поле 5×5, `B3/S23`, блинкер |
 | **Автотест** | `HistoryScenarios.TS17_RollbackAtGeneration0_ThrowsCannotRollbackException` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-18. Откат до начала, ошибка за границей и обрезка будущего
 
@@ -399,7 +399,7 @@
 | **Ожидаемый результат** | Шаг 1: поколение 0, исходное поле. Шаг 2: `CannotRollbackException`, состояние не изменилось. Шаг 3: поколение 1, история содержит только поколения 0 и 1 (прежние 2…4 отброшены) |
 | **Тестовые данные** | Поле 10×10, `B3/S23`, глайдер |
 | **Автотест** | `HistoryScenarios.TS18_RollbackToStartAndNewStep_TrimsFuture` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ---
 
@@ -412,6 +412,6 @@
 | US-03 | Must | TS-08, TS-09, TS-10 | `FileScenarios.TS08_CellsFile_LoadAndSaveRoundTrip`, `FileScenarios.TS09_CellsFileWithUnknownChar_ThrowsInvalidFigureFormatException`, `FileScenarios.TS10_CellsFileWithoutFieldLines_ThrowsInvalidFigureFormatException` | ✅ |
 | US-04 | Must | TS-11, TS-12 | `AnalyticsScenarios.TS11_BlinkerAfterOneStep_ReturnsExpectedStats`, `AnalyticsScenarios.TS12_Generation0AndEmptyBoard_ReturnZeroStatsAndNoBoundingBox` | ✅ |
 | US-05 | Must | TS-13, TS-14, TS-15 | `CycleScenarios.TS13_Blinker_DetectedAsCycleWithPeriod2`, `CycleScenarios.TS14_BlockIsStable_SingleCellBecomesExtinct`, `CycleScenarios.TS15_GliderWithin10Generations_ReturnsUndetermined` | ✅ |
-| US-06 | Must | TS-16, TS-17, TS-18 | `HistoryScenarios.TS16_RollbackByTwoFromGeneration5_RestoresGeneration3`, `HistoryScenarios.TS17_RollbackAtGeneration0_ThrowsCannotRollbackException`, `HistoryScenarios.TS18_RollbackToStartAndNewStep_TrimsFuture` | ⬜ |
+| US-06 | Must | TS-16, TS-17, TS-18 | `HistoryScenarios.TS16_RollbackByTwoFromGeneration5_RestoresGeneration3`, `HistoryScenarios.TS17_RollbackAtGeneration0_ThrowsCannotRollbackException`, `HistoryScenarios.TS18_RollbackToStartAndNewStep_TrimsFuture` | ✅ |
 | US-07 | Should | — (ручная проверка на демо) | — | ⬜ |
 | US-08 | Should | — (добавляются, если история берётся в работу) | — | ⬜ |
