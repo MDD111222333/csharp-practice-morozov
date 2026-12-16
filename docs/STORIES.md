@@ -134,7 +134,7 @@
 | **Приоритет** | Should |
 | **Оценка** | M |
 | **Ответственный** | @MDD111222333 |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки:**
 
@@ -413,5 +413,5 @@
 | US-04 | Must | TS-11, TS-12 | `AnalyticsScenarios.TS11_BlinkerAfterOneStep_ReturnsExpectedStats`, `AnalyticsScenarios.TS12_Generation0AndEmptyBoard_ReturnZeroStatsAndNoBoundingBox` | ✅ |
 | US-05 | Must | TS-13, TS-14, TS-15 | `CycleScenarios.TS13_Blinker_DetectedAsCycleWithPeriod2`, `CycleScenarios.TS14_BlockIsStable_SingleCellBecomesExtinct`, `CycleScenarios.TS15_GliderWithin10Generations_ReturnsUndetermined` | ✅ |
 | US-06 | Must | TS-16, TS-17, TS-18 | `HistoryScenarios.TS16_RollbackByTwoFromGeneration5_RestoresGeneration3`, `HistoryScenarios.TS17_RollbackAtGeneration0_ThrowsCannotRollbackException`, `HistoryScenarios.TS18_RollbackToStartAndNewStep_TrimsFuture` | ✅ |
-| US-07 | Should | — (ручная проверка на демо) | — | ⬜ |
+| US-07 | Should | — (ручная проверка на демо) | — | ✅ |
 | US-08 | Should | — (добавляются, если история берётся в работу) | — | ⬜ |
