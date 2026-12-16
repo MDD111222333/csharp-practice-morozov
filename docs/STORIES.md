@@ -78,7 +78,7 @@
 | **Приоритет** | Must |
 | **Оценка** | M |
 | **Ответственный** | @MDD111222333 |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки:**
 
@@ -308,7 +308,7 @@
 | **Ожидаемый результат** | Популяция 3; рождения 2; гибели 2; плотность 0,03; bbox: X от 5 до 5, Y от 4 до 6 |
 | **Тестовые данные** | Поле 10×10, `B3/S23`, горизонтальный блинкер |
 | **Автотест** | `AnalyticsScenarios.TS11_BlinkerAfterOneStep_ReturnsExpectedStats` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-12. Аналитика пустого поля и поколения 0
 
@@ -321,7 +321,7 @@
 | **Ожидаемый результат** | Поколение 0: рождения 0, гибели 0. Пустое поле: популяция 0, плотность 0, bbox `null`; исключений нет |
 | **Тестовые данные** | Поле 10×10 |
 | **Автотест** | `AnalyticsScenarios.TS12_Generation0AndEmptyBoard_ReturnZeroStatsAndNoBoundingBox` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-13. Блинкер распознаётся как цикл периода 2
 
@@ -410,7 +410,7 @@
 | US-01 | Must | TS-01, TS-02, TS-03 | `RuleScenarios.TS01_ClassicRule_ParsesBirthAndSurvive`, `RuleScenarios.TS02_InvalidRuleStrings_ThrowInvalidRuleException`, `RuleScenarios.TS03_EmptySurviveAllowed_DuplicatesAndEmptyRuleRejected` | ✅ |
 | US-02 | Must | TS-04, TS-05, TS-06, TS-07 | `EvolutionScenarios.TS04_Blinker_OscillatesWithPeriod2`, `EvolutionScenarios.TS05_Block_RemainsUnchanged`, `EvolutionScenarios.TS06_Glider_ShiftsByOneCellAfterFourGenerations`, `EvolutionScenarios.TS07_EdgeBlinker_DiffersBetweenLimitedAndTorus` | ✅ |
 | US-03 | Must | TS-08, TS-09, TS-10 | `FileScenarios.TS08_CellsFile_LoadAndSaveRoundTrip`, `FileScenarios.TS09_CellsFileWithUnknownChar_ThrowsInvalidFigureFormatException`, `FileScenarios.TS10_CellsFileWithoutFieldLines_ThrowsInvalidFigureFormatException` | ✅ |
-| US-04 | Must | TS-11, TS-12 | `AnalyticsScenarios.TS11_BlinkerAfterOneStep_ReturnsExpectedStats`, `AnalyticsScenarios.TS12_Generation0AndEmptyBoard_ReturnZeroStatsAndNoBoundingBox` | ⬜ |
+| US-04 | Must | TS-11, TS-12 | `AnalyticsScenarios.TS11_BlinkerAfterOneStep_ReturnsExpectedStats`, `AnalyticsScenarios.TS12_Generation0AndEmptyBoard_ReturnZeroStatsAndNoBoundingBox` | ✅ |
 | US-05 | Must | TS-13, TS-14, TS-15 | `CycleScenarios.TS13_Blinker_DetectedAsCycleWithPeriod2`, `CycleScenarios.TS14_BlockIsStable_SingleCellBecomesExtinct`, `CycleScenarios.TS15_GliderWithin10Generations_ReturnsUndetermined` | ⬜ |
 | US-06 | Must | TS-16, TS-17, TS-18 | `HistoryScenarios.TS16_RollbackByTwoFromGeneration5_RestoresGeneration3`, `HistoryScenarios.TS17_RollbackAtGeneration0_ThrowsCannotRollbackException`, `HistoryScenarios.TS18_RollbackToStartAndNewStep_TrimsFuture` | ⬜ |
 | US-07 | Should | — (ручная проверка на демо) | — | ⬜ |
