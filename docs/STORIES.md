@@ -21,7 +21,7 @@
 | **Приоритет** | Must |
 | **Оценка** | S |
 | **Ответственный** | @MDD111222333 |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки:**
 
@@ -178,7 +178,7 @@
 | **Ожидаемый результат** | Для `B3/S23`: рождение `{3}`, выживание `{2, 3}`. Для `B36/S23`: рождение `{3, 6}`, выживание `{2, 3}` |
 | **Тестовые данные** | `B3/S23`, `B36/S23` |
 | **Автотест** | `RuleScenarios.TS01_ClassicRule_ParsesBirthAndSurvive` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-02. Некорректные строки правил отклоняются
 
@@ -191,7 +191,7 @@
 | **Ожидаемый результат** | Каждый вызов выбрасывает `InvalidRuleException` с сообщением, где указана строка или причина ошибки |
 | **Тестовые данные** | `B9/S23`, `3/23`, `B3-S23`, пустая строка, `не строка` |
 | **Автотест** | `RuleScenarios.TS02_InvalidRuleStrings_ThrowInvalidRuleException` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-03. Граница: пустая часть выживания допустима, повтор цифр и пустое правило — нет
 
@@ -204,7 +204,7 @@
 | **Ожидаемый результат** | `B2/S` валидно: рождение `{2}`, выживание пустое. `B33/S23` и `B/S` выбрасывают `InvalidRuleException` |
 | **Тестовые данные** | `B2/S`, `B33/S23`, `B/S` |
 | **Автотест** | `RuleScenarios.TS03_EmptySurviveAllowed_DuplicatesAndEmptyRuleRejected` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-04. Блинкер осциллирует с периодом 2
 
@@ -407,7 +407,7 @@
 
 | История | Приоритет | Test Stories | Автотесты | Статус |
 |---|---|---|---|---|
-| US-01 | Must | TS-01, TS-02, TS-03 | `RuleScenarios.TS01_ClassicRule_ParsesBirthAndSurvive`, `RuleScenarios.TS02_InvalidRuleStrings_ThrowInvalidRuleException`, `RuleScenarios.TS03_EmptySurviveAllowed_DuplicatesAndEmptyRuleRejected` | ⬜ |
+| US-01 | Must | TS-01, TS-02, TS-03 | `RuleScenarios.TS01_ClassicRule_ParsesBirthAndSurvive`, `RuleScenarios.TS02_InvalidRuleStrings_ThrowInvalidRuleException`, `RuleScenarios.TS03_EmptySurviveAllowed_DuplicatesAndEmptyRuleRejected` | ✅ |
 | US-02 | Must | TS-04, TS-05, TS-06, TS-07 | `EvolutionScenarios.TS04_Blinker_OscillatesWithPeriod2`, `EvolutionScenarios.TS05_Block_RemainsUnchanged`, `EvolutionScenarios.TS06_Glider_ShiftsByOneCellAfterFourGenerations`, `EvolutionScenarios.TS07_EdgeBlinker_DiffersBetweenLimitedAndTorus` | ⬜ |
 | US-03 | Must | TS-08, TS-09, TS-10 | `FileScenarios.TS08_CellsFile_LoadAndSaveRoundTrip`, `FileScenarios.TS09_CellsFileWithUnknownChar_ThrowsInvalidFigureFormatException`, `FileScenarios.TS10_CellsFileWithoutFieldLines_ThrowsInvalidFigureFormatException` | ⬜ |
 | US-04 | Must | TS-11, TS-12 | `AnalyticsScenarios.TS11_BlinkerAfterOneStep_ReturnsExpectedStats`, `AnalyticsScenarios.TS12_Generation0AndEmptyBoard_ReturnZeroStatsAndNoBoundingBox` | ⬜ |
