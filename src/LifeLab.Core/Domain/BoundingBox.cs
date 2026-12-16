@@ -1,5 +1,3 @@
 namespace LifeLab.Core;
 
-public class BoundingBox
-{
-}
+public sealed record BoundingBox(int MinX, int MinY, int MaxX, int MaxY);
