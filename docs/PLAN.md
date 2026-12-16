@@ -63,7 +63,7 @@
 - [x] Ruleset `protect-main` активен (restrict deletions, require PR, approvals 0, только Merge, block force pushes)
 - [x] Ruleset `keep-branches` активен (restrict deletions, все ветки)
 - [x] Пробный push в `main` отклонён (`GH013`), пробный коммит убран
-- [ ] Оставили ссылку на репозиторий в треде брони
+- [x] Оставили ссылку на репозиторий в треде брони
 - [x] Заполнили роли, даты и задачи в `docs/PLAN.md`
 
 ### День 3 — 16.12.2026 (ср)
@@ -91,7 +91,7 @@
 ### День 6 — 21.12.2026 (пн)
 
 - [x] PR `chore/skeleton`: `LifeLab.Core`, `LifeLab.App`, `LifeLab.Tests`, папки, интерфейсы; CI зелёный (КТ5) — PR #4
-- [ ] В ruleset `protect-main` включена обязательная проверка `build-and-test`
+- [x] В ruleset `protect-main` включена обязательная проверка `build-and-test`
 - [x] Фича US-01 — разбор и валидация правил B/S, ветка `feature/us-01-rules-parsing`
 
 ### День 7 — 22.12.2026 (вт)
@@ -115,7 +115,7 @@
 - [x] Фича US-08 — загрузка фигур в формате RLE (Should) + тесты
 - [x] Сценарные тесты на все оставшиеся Test Stories
 - [x] Покрытие строк `Core` — 99,6 % (цель ≥ 70 %), дописаны недостающие тесты
-- [ ] `ARCHITECTURE.md` и `STORIES.md` сверены с реальным кодом
+- [x] `ARCHITECTURE.md` и `STORIES.md` сверены с реальным кодом
 - [ ] 🧊 **Code freeze до 23:59:** все фичи влиты в `main`, CI на `main` зелёный
 
 ### День 10 — 25.12.2026 (пт)
@@ -139,7 +139,7 @@
 | Детектор вымирания, стабилизации, цикла | US-05 | `feature/us-05-cycle-detector` | @MDD111222333 | 8 | #9 | ✅ |
 | История поколений и откат | US-06 | `feature/us-06-history-rollback` | @MDD111222333 | 9 | #10 | ✅ |
 | Консольное меню и анимация | US-07 | `feature/us-07-console-menu` | @MDD111222333 | 9 | #11 | ✅ |
-| Загрузка фигур в формате RLE | US-08 | `feature/us-08-rle-format` | @MDD111222333 | 9 | — | 🔄 |
+| Загрузка фигур в формате RLE | US-08 | `feature/us-08-rle-format` | @MDD111222333 | 9 | #12 | ✅ |
 
 ---
 
