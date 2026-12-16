@@ -1,5 +1,7 @@
 namespace LifeLab.Core;
 
-public class CycleAnalysisResult
-{
-}
+public sealed record CycleAnalysisResult(
+    CycleOutcome Outcome,
+    int? Period,
+    int? RepeatGeneration,
+    int GenerationsChecked);
