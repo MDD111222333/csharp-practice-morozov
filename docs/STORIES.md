@@ -96,7 +96,7 @@
 | **Приоритет** | Must |
 | **Оценка** | M |
 | **Ответственный** | @MDD111222333 |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки:**
 
@@ -334,7 +334,7 @@
 | **Ожидаемый результат** | Результат «цикл»: период 2, первое повторение на поколении 2 |
 | **Тестовые данные** | Поле 5×5, `B3/S23`, блинкер, лимит 10 |
 | **Автотест** | `CycleScenarios.TS13_Blinker_DetectedAsCycleWithPeriod2` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-14. Терминальные исходы: стабильность блока и вымирание одиночной клетки
 
@@ -347,7 +347,7 @@
 | **Ожидаемый результат** | Блок: «стабильность», повтор на поколении 1, период 1. Одиночная клетка: «вымирание» на поколении 1 |
 | **Тестовые данные** | Поле 5×5, `B3/S23`, лимит 10 |
 | **Автотест** | `CycleScenarios.TS14_BlockIsStable_SingleCellBecomesExtinct` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-15. Лимит поколений исчерпан — цикл не найден
 
@@ -360,7 +360,7 @@
 | **Ожидаемый результат** | Результат «не определено за N поколений», повторов не найдено, исключений нет |
 | **Тестовые данные** | Поле 10×10, `B3/S23`, глайдер, лимит 10 |
 | **Автотест** | `CycleScenarios.TS15_GliderWithin10Generations_ReturnsUndetermined` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-16. Откат на 2 шага из поколения 5
 
@@ -411,7 +411,7 @@
 | US-02 | Must | TS-04, TS-05, TS-06, TS-07 | `EvolutionScenarios.TS04_Blinker_OscillatesWithPeriod2`, `EvolutionScenarios.TS05_Block_RemainsUnchanged`, `EvolutionScenarios.TS06_Glider_ShiftsByOneCellAfterFourGenerations`, `EvolutionScenarios.TS07_EdgeBlinker_DiffersBetweenLimitedAndTorus` | ✅ |
 | US-03 | Must | TS-08, TS-09, TS-10 | `FileScenarios.TS08_CellsFile_LoadAndSaveRoundTrip`, `FileScenarios.TS09_CellsFileWithUnknownChar_ThrowsInvalidFigureFormatException`, `FileScenarios.TS10_CellsFileWithoutFieldLines_ThrowsInvalidFigureFormatException` | ✅ |
 | US-04 | Must | TS-11, TS-12 | `AnalyticsScenarios.TS11_BlinkerAfterOneStep_ReturnsExpectedStats`, `AnalyticsScenarios.TS12_Generation0AndEmptyBoard_ReturnZeroStatsAndNoBoundingBox` | ✅ |
-| US-05 | Must | TS-13, TS-14, TS-15 | `CycleScenarios.TS13_Blinker_DetectedAsCycleWithPeriod2`, `CycleScenarios.TS14_BlockIsStable_SingleCellBecomesExtinct`, `CycleScenarios.TS15_GliderWithin10Generations_ReturnsUndetermined` | ⬜ |
+| US-05 | Must | TS-13, TS-14, TS-15 | `CycleScenarios.TS13_Blinker_DetectedAsCycleWithPeriod2`, `CycleScenarios.TS14_BlockIsStable_SingleCellBecomesExtinct`, `CycleScenarios.TS15_GliderWithin10Generations_ReturnsUndetermined` | ✅ |
 | US-06 | Must | TS-16, TS-17, TS-18 | `HistoryScenarios.TS16_RollbackByTwoFromGeneration5_RestoresGeneration3`, `HistoryScenarios.TS17_RollbackAtGeneration0_ThrowsCannotRollbackException`, `HistoryScenarios.TS18_RollbackToStartAndNewStep_TrimsFuture` | ⬜ |
 | US-07 | Should | — (ручная проверка на демо) | — | ⬜ |
 | US-08 | Should | — (добавляются, если история берётся в работу) | — | ⬜ |
