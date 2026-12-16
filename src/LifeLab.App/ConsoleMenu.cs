@@ -5,7 +5,8 @@ namespace LifeLab.App;
 public sealed class ConsoleMenu
 {
     private const int AnimationDelayMs = 150;
-    private readonly IFigureFormat _format = new CellsFigureFormat();
+    private readonly IFigureFormat _cellsFormat = new CellsFigureFormat();
+    private readonly IFigureFormat _rleFormat = new RleFigureFormat();
     private readonly CycleAnalyzer _cycleAnalyzer = new();
     private Simulation _simulation = CreateDefaultSimulation();
 
@@ -63,8 +64,8 @@ public sealed class ConsoleMenu
         Console.WriteLine("5 — найти цикл (вымирание / стабильность / цикл)");
         Console.WriteLine("6 — откатить N шагов назад");
         Console.WriteLine("7 — задать правило B/S");
-        Console.WriteLine("8 — загрузить поле из файла .cells");
-        Console.WriteLine("9 — сохранить поле в файл .cells");
+        Console.WriteLine("8 — загрузить поле из файла .cells или .rle");
+        Console.WriteLine("9 — сохранить поле в файл .cells или .rle");
         Console.WriteLine("10 — новая симуляция (размер и топология)");
         Console.WriteLine("0 — выход");
     }
@@ -207,13 +208,13 @@ public sealed class ConsoleMenu
 
     private void LoadFigure()
     {
-        string? path = ReadPath("Путь к файлу .cells для загрузки: ");
+        string? path = ReadPath("Путь к файлу .cells или .rle для загрузки: ");
         if (path is null)
         {
             return;
         }
 
-        Board board = _format.Load(File.ReadAllText(path));
+        Board board = GetFormat(path).Load(File.ReadAllText(path));
         _simulation = new Simulation(board, _simulation.Rule);
         Console.WriteLine(
             $"Загружено поле {board.Width}×{board.Height}, живых клеток: {board.Population}. " +
@@ -222,14 +223,21 @@ public sealed class ConsoleMenu
 
     private void SaveFigure()
     {
-        string? path = ReadPath("Путь к файлу .cells для сохранения: ");
+        string? path = ReadPath("Путь к файлу .cells или .rle для сохранения: ");
         if (path is null)
         {
             return;
         }
 
-        File.WriteAllText(path, _format.Save(_simulation.Current));
+        File.WriteAllText(path, GetFormat(path).Save(_simulation.Current));
         Console.WriteLine($"Поле сохранено в файл {path}.");
+    }
+
+    private IFigureFormat GetFormat(string path)
+    {
+        return Path.GetExtension(path).Equals(".rle", StringComparison.OrdinalIgnoreCase)
+            ? _rleFormat
+            : _cellsFormat;
     }
 
     private void CreateNewSimulation()

@@ -154,14 +154,14 @@
 | **Приоритет** | Should |
 | **Оценка** | M |
 | **Ответственный** | @MDD111222333 |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки:**
 
 1. **Дано** корректное содержимое RLE (`x = 3, y = 1, rule = B3/S23` и строка `3o!`), **когда** оно загружается, **тогда** строится поле 3×1 с тремя живыми клетками.
 2. **Дано** содержимое RLE с неизвестным символом или неверной строкой, **когда** оно загружается, **тогда** выбрасывается `InvalidFigureFormatException`.
 
-> RLE — расширение после Must-историй (см. риски в `PLAN.md`); Test Stories для него добавляются, если история берётся в работу.
+> RLE — расширение после Must-историй: загружается в меню по расширению `.rle`, сохраняется тем же форматом; разбор и запись — `RleFigureFormat` в `Core`.
 
 ---
 
@@ -401,6 +401,32 @@
 | **Автотест** | `HistoryScenarios.TS18_RollbackToStartAndNewStep_TrimsFuture` |
 | **Статус** | ✅ автоматизирован |
 
+### TS-19. Корректный RLE загружается в поле 3×1
+
+| Поле | Значение |
+|---|---|
+| **Проверяет** | US-08, критерий 1 |
+| **Вид** | позитивный |
+| **Предусловия** | Текст `x = 3, y = 1, rule = B3/S23` и строка `3o!` |
+| **Шаги** | Загрузить текст форматом RLE и проверить размеры, топологию и живые клетки |
+| **Ожидаемый результат** | Поле 3×1, ограниченная топология, 3 живые клетки (0,0), (1,0), (2,0) |
+| **Тестовые данные** | `x = 3, y = 1, rule = B3/S23\n3o!` |
+| **Автотест** | `RleScenarios.TS19_RleBlinker_LoadsThreeLiveCells` |
+| **Статус** | ✅ автоматизирован |
+
+### TS-20. Некорректный RLE отклоняется
+
+| Поле | Значение |
+|---|---|
+| **Проверяет** | US-08, критерий 2 |
+| **Вид** | негативный |
+| **Предусловия** | Набор текстов RLE с неизвестным символом, без `!`, без `y`, нечисловым `x`, строкой шире поля |
+| **Шаги** | Попробовать загрузить каждый текст |
+| **Ожидаемый результат** | Выброшено `InvalidFigureFormatException` с сообщением об ошибке RLE |
+| **Тестовые данные** | `2oX!`, `3o` без `!`, заголовок без `y`, `x = a`, `3o!` при ширине 2 |
+| **Автотест** | `RleScenarios.TS20_InvalidRle_ThrowsInvalidFigureFormatException` |
+| **Статус** | ✅ автоматизирован |
+
 ---
 
 ## 4. Матрица трассировки
@@ -414,4 +440,4 @@
 | US-05 | Must | TS-13, TS-14, TS-15 | `CycleScenarios.TS13_Blinker_DetectedAsCycleWithPeriod2`, `CycleScenarios.TS14_BlockIsStable_SingleCellBecomesExtinct`, `CycleScenarios.TS15_GliderWithin10Generations_ReturnsUndetermined` | ✅ |
 | US-06 | Must | TS-16, TS-17, TS-18 | `HistoryScenarios.TS16_RollbackByTwoFromGeneration5_RestoresGeneration3`, `HistoryScenarios.TS17_RollbackAtGeneration0_ThrowsCannotRollbackException`, `HistoryScenarios.TS18_RollbackToStartAndNewStep_TrimsFuture` | ✅ |
 | US-07 | Should | — (ручная проверка на демо) | — | ✅ |
-| US-08 | Should | — (добавляются, если история берётся в работу) | — | ⬜ |
+| US-08 | Should | TS-19, TS-20 | `RleScenarios.TS19_RleBlinker_LoadsThreeLiveCells`, `RleScenarios.TS20_InvalidRle_ThrowsInvalidFigureFormatException` | ✅ |
